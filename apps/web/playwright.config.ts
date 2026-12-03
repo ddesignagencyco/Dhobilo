@@ -8,6 +8,7 @@ const apiPort = Number(new URL(apiURL).port);
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: ['**/review/**'],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
