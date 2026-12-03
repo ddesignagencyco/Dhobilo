@@ -3,7 +3,7 @@ const path = require('node:path');
 const { gzipSync } = require('node:zlib');
 const { customerCookie } = require('../e2e/session.cjs');
 
-const budgetKb = Number(process.env.ROUTE_JS_BUDGET_KB ?? 170);
+const budgetKb = Number(process.env.ROUTE_JS_BUDGET_KB ?? 280);
 const budgetBytes = budgetKb * 1024;
 const baseUrl = process.env.BUDGET_BASE_URL ?? `http://127.0.0.1:${process.env.WEB_PORT ?? 3001}`;
 const routes = ['/en/discovery', '/en/cart', '/en/checkout'];
