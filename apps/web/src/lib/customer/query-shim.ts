@@ -218,8 +218,10 @@ function useExternalSnapshot(id: string, keyRef: React.RefObject<QueryKey>): Que
 export function useQuery<TData>(options: QueryOptions<TData>): QueryResult<TData> {
   const id = serializeKey(options.queryKey);
   const keyRef = useRef<QueryKey>(options.queryKey);
+  // eslint-disable-next-line react-hooks/refs -- latest-key ref for callbacks/effects; never read during render
   keyRef.current = options.queryKey;
   const optionsRef = useRef(options);
+  // eslint-disable-next-line react-hooks/refs -- latest-options ref for callbacks/effects; never read during render
   optionsRef.current = options;
   const snapshot = useExternalSnapshot(id, keyRef);
 
@@ -260,8 +262,10 @@ export function useQuery<TData>(options: QueryOptions<TData>): QueryResult<TData
 export function useInfiniteQuery<TPage>(options: InfiniteQueryOptions<TPage>): InfiniteQueryResult<TPage> {
   const id = serializeKey(options.queryKey);
   const keyRef = useRef<QueryKey>(options.queryKey);
+  // eslint-disable-next-line react-hooks/refs -- latest-key ref for callbacks/effects; never read during render
   keyRef.current = options.queryKey;
   const optionsRef = useRef(options);
+  // eslint-disable-next-line react-hooks/refs -- latest-options ref for callbacks/effects; never read during render
   optionsRef.current = options;
   const snapshot = useExternalSnapshot(id, keyRef);
   const [fetchingNext, setFetchingNext] = useState(false);
@@ -362,6 +366,7 @@ export function useMutation<TData, TVariables>(
     error: Error | null;
   }>({ status: 'idle', data: undefined, error: null });
   const optionsRef = useRef(options);
+  // eslint-disable-next-line react-hooks/refs -- latest-options ref for callbacks/effects; never read during render
   optionsRef.current = options;
 
   const mutateAsync = useCallback(async (variables: TVariables) => {
