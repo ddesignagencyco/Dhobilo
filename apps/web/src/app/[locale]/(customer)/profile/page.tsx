@@ -12,7 +12,11 @@ import { NotificationPreferences } from '@/components/customer/profile/notificat
 import { Monogram } from '@/components/customer/ui/monogram';
 import { cn } from '@/lib/utils';
 
-export const metadata: Metadata = { title: 'Profile' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.customerProfile' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function CustomerProfilePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

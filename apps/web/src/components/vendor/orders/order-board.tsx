@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { BellIcon, BellRingIcon, CalendarClockIcon, CheckIcon, InboxIcon, PackageCheckIcon, XIcon } from 'lucide-react';
-import { formatMoney } from '@dhoblio/shared';
+import { formatMoney } from '@dhoblio/shared/money';
 import { Link } from '@/i18n/navigation';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';

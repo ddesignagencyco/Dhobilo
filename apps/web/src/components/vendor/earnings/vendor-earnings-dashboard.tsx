@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { BanknoteIcon, BarChart3Icon, PercentIcon, ReceiptTextIcon, ShoppingBagIcon, WalletIcon } from 'lucide-react';
-import { formatMoney, fromPaisa, toPaisa } from '@dhoblio/shared';
+import { formatMoney, fromPaisa, toPaisa } from '@dhoblio/shared/money';
 import { ErrorState } from '@/components/admin/states';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 import { Card } from '@/components/ui/card';

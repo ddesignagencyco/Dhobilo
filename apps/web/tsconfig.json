@@ -29,6 +29,24 @@
       "@/*": [
         "./src/*"
       ],
+      "@dhoblio/shared/money": [
+        "../../packages/shared/src/money.ts"
+      ],
+      "@dhoblio/shared/error-codes": [
+        "../../packages/shared/src/error-codes.ts"
+      ],
+      "@dhoblio/shared/enums": [
+        "../../packages/shared/src/enums.ts"
+      ],
+      "@dhoblio/shared/constants": [
+        "../../packages/shared/src/constants.ts"
+      ],
+      "@dhoblio/shared/admin-areas": [
+        "../../packages/shared/src/admin-areas.ts"
+      ],
+      "@dhoblio/shared/schemas/*": [
+        "../../packages/shared/src/schemas/*.ts"
+      ],
       "@dhoblio/shared": [
         "../../packages/shared/src/index.ts"
       ]

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Bike, Check, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { RiderStatus } from '@dhoblio/shared';
+import { RiderStatus } from '@dhoblio/shared/enums';
 import { ActionDialog } from '@/components/admin/action-dialog';
 import { CityFilter, EnumFilter, FilterBar, SearchFilter } from '@/components/admin/filter-bar';
 import { LoadMore } from '@/components/admin/load-more';

@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { Banknote, Check, CreditCard, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { PayoutStatus, formatMoney, sumMoney } from '@dhoblio/shared';
+import { PayoutStatus } from '@dhoblio/shared/enums';
+import { formatMoney, sumMoney } from '@dhoblio/shared/money';
 import { ActionDialog } from '@/components/admin/action-dialog';
 import { EnumFilter, FilterBar } from '@/components/admin/filter-bar';
 import { LoadMore } from '@/components/admin/load-more';

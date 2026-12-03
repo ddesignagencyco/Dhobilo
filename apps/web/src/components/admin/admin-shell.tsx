@@ -70,7 +70,7 @@ function Breadcrumbs() {
   const rest = pathname.replace(/\/$/, '').split('/').length - 2 - (href ? href.split('/').filter(Boolean).length : 0);
 
   return (
-    <nav aria-label="Breadcrumb" className="text-muted-foreground hidden min-w-0 items-center gap-1.5 text-sm sm:flex">
+    <nav aria-label={common('breadcrumb')} className="text-muted-foreground hidden min-w-0 items-center gap-1.5 text-sm sm:flex">
       <Link href="/admin" className="hover:text-foreground transition-colors">
         {home('home')}
       </Link>

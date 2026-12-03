@@ -13,10 +13,11 @@ import {
   TruckIcon,
   XIcon,
 } from 'lucide-react';
-import { formatMoney } from '@dhoblio/shared';
+import { formatMoney } from '@dhoblio/shared/money';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { maskPhone } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { ShopAvatar } from '../shop-avatar';
 import {
@@ -184,7 +185,7 @@ export function OrderDetail({ orderId }: { orderId: string }) {
                 <p className="truncate font-medium">{o.customer.name ?? '—'}</p>
                 {o.customer.phone && (
                   <p dir="ltr" className="text-muted-foreground tabular text-start text-sm">
-                    {o.customer.phone}
+                    {maskPhone(o.customer.phone)}
                   </p>
                 )}
               </div>

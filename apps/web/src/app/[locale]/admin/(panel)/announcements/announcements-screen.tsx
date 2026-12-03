@@ -20,7 +20,7 @@ type Translate = (key: string, values?: Record<string, string>) => string;
 function segmentSummary(segment: Record<string, unknown>, t: Translate): string {
   const parts: string[] = [];
   const roles = segment.roles as string[] | undefined;
-  parts.push(roles?.length ? roles.map(humanise).join(', ') : t('announcements.everyone'));
+  parts.push(roles?.length ? roles.map((role) => humanise(role)).join(', ') : t('announcements.everyone'));
   if (segment.cityId) parts.push(t('announcements.cityNo', { id: String(segment.cityId) }));
   if (segment.activeWithinDays) parts.push(t('announcements.activeWithin', { days: String(segment.activeWithinDays) }));
   if (segment.inactiveForDays) parts.push(t('announcements.inactiveFor', { days: String(segment.inactiveForDays) }));

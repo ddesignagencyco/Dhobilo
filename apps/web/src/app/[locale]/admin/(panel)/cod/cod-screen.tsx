@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Banknote, Wallet } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { formatMoney, sumMoney } from '@dhoblio/shared';
+import { formatMoney, sumMoney } from '@dhoblio/shared/money';
 import { Link } from '@/i18n/navigation';
 import { ActionDialog } from '@/components/admin/action-dialog';
 import { SearchFilter } from '@/components/admin/filter-bar';

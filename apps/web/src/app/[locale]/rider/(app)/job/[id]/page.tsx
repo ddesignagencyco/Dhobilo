@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader } from '@/components/ui/page-header';
@@ -5,7 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { RiderJobDetailView } from '@/components/rider/job/rider-job-detail-view';
 
-export const metadata = { title: 'Job Details' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.riderJob' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function RiderJobPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;

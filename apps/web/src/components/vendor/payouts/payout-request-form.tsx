@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { compareMoney } from '@dhoblio/shared';
+import { compareMoney } from '@dhoblio/shared/money';
 import { BffError } from '@/lib/api/bff';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';

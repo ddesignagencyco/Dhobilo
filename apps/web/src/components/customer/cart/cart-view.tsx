@@ -2,7 +2,7 @@
 
 import { ArrowRight, Minus, Plus, ShoppingBag, Store, Trash2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { formatMoney, fromPaisa } from '@dhoblio/shared';
+import { formatMoney, fromPaisa } from '@dhoblio/shared/money';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { AnimatedNumber } from '@/components/ui/animated-number';

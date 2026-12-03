@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { Inter, Noto_Nastaliq_Urdu } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
-import { Toaster } from '@/components/ui/sonner';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { PwaRegister } from '@/components/providers/pwa-register';
 import { QueryProvider } from '@/components/providers/query-provider';
+import { Toaster } from '@/components/ui/sonner';
 import { routing, textDirection } from '@/i18n/routing';
 import '@/styles/globals.css';
 
@@ -26,11 +27,24 @@ const notoUrdu = Noto_Nastaliq_Urdu({
   weight: ['400', '600'],
 });
 
-export const metadata: Metadata = {
-  title: { default: 'Dhoblio', template: '%s · Dhoblio' },
-  description: 'Laundry and dry cleaning, picked up from your door.',
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'metadata' });
+  const appName = t('appName');
+
+  return {
+    title: { default: appName, template: `%s · ${appName}` },
+    description: t('description'),
+    manifest: '/manifest.webmanifest',
+    icons: { icon: '/icons/icon.svg', apple: '/icons/icon.svg' },
+    appleWebApp: { capable: true, title: appName, statusBarStyle: 'default' },
+    robots: { index: false, follow: false },
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -59,6 +73,7 @@ export default async function LocaleLayout({
       <body className="min-h-dvh antialiased">
         <NextIntlClientProvider>
           <QueryProvider>{children}</QueryProvider>
+          <PwaRegister />
           <Toaster />
         </NextIntlClientProvider>
       </body>

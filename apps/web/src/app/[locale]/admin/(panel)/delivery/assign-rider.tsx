@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { RiderStatus } from '@dhoblio/shared';
+import { RiderStatus } from '@dhoblio/shared/enums';
 import { EmptyState, ErrorState } from '@/components/admin/states';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

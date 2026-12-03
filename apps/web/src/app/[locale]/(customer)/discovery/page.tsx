@@ -1,10 +1,15 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { DiscoveryFilters, FilterSidebar } from '@/components/customer/discovery/discovery-filters';
 import { DiscoveryView } from '@/components/customer/discovery/discovery-view';
 import { LocationChip } from '@/components/customer/location-chip';
 import { PageHeader } from '@/components/ui/page-header';
 
-export const metadata = { title: 'Discover Vendors' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.customerDiscovery' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function DiscoveryPage({
   params,

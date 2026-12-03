@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Banknote, HandCoins } from 'lucide-react';
-import { formatMoney } from '@dhoblio/shared';
+import { formatMoney } from '@dhoblio/shared/money';
 import { useTranslations } from 'next-intl';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 import { Badge } from '@/components/ui/badge';

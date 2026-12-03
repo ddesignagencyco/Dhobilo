@@ -3,7 +3,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader } from '@/components/admin/page-header';
 import { ComplaintsTable } from './complaints-table';
 
-export const metadata: Metadata = { title: 'Complaints' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.adminComplaints' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function ComplaintsPage({
   params,

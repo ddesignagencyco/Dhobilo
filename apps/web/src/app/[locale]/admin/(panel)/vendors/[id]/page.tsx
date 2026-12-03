@@ -12,7 +12,11 @@ import type { AdminVendorDetail, City } from '@/lib/api/types';
 import { VendorActions } from './vendor-actions';
 import { VendorDetailCards } from './vendor-detail-cards';
 
-export const metadata: Metadata = { title: 'Vendor' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.adminVendorDetail' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function VendorDetailPage({
   params,

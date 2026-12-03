@@ -1,6 +1,6 @@
 'use client';
 
-import { formatMoney, fromPaisa, toPaisa } from '@dhoblio/shared';
+import { formatMoney, fromPaisa, toPaisa } from '@dhoblio/shared/money';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 
 /** A wire money string ("1200.00") that counts up to its value. Latin digits and "Rs" in every locale. */

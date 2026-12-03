@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { AlertTriangle, CheckCircle2, RotateCw, Server } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { formatCount } from '@dhoblio/shared';
+import { formatCount } from '@dhoblio/shared/money';
 import { ActionDialog } from '@/components/admin/action-dialog';
 import { ErrorState } from '@/components/admin/states';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';

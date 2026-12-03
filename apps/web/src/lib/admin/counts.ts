@@ -1,6 +1,7 @@
 import 'server-only';
 
-import { type AdminRole, adminMayAccess } from '@dhoblio/shared';
+import { type AdminRole } from '@dhoblio/shared/enums';
+import { adminMayAccess } from '@dhoblio/shared/admin-areas';
 import { fetchFromApi } from '../api/server';
 import { NAV_BADGE_CAP, type NavBadge, type NavBadgeCounts } from './nav';
 

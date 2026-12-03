@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { LandmarkIcon, WalletIcon } from 'lucide-react';
-import { formatMoney, fromPaisa, toPaisa } from '@dhoblio/shared';
+import { formatMoney, fromPaisa, toPaisa } from '@dhoblio/shared/money';
 import { ErrorState } from '@/components/admin/states';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 import { Badge, type BadgeVariant } from '@/components/ui/badge';

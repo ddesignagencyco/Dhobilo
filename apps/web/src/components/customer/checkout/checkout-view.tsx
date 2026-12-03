@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Banknote, Check, CheckCircle2, Loader2, MapPin, Plus, Wallet } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { formatMoney, fromPaisa } from '@dhoblio/shared';
+import { formatMoney, fromPaisa } from '@dhoblio/shared/money';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { AnimatedNumber } from '@/components/ui/animated-number';
@@ -528,7 +528,7 @@ export function CheckoutView() {
 
           {placeOrder.isError ? (
             <Alert variant="destructive">
-              <AlertDescription>{placeOrder.error.message}</AlertDescription>
+              <AlertDescription>{placeOrder.error?.message}</AlertDescription>
             </Alert>
           ) : null}
 

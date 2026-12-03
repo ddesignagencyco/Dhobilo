@@ -1,11 +1,16 @@
-import { setRequestLocale } from 'next-intl/server';
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ApiError } from '@/lib/api/errors';
 import { fetchForCustomerPage } from '@/lib/customer/server';
 import type { PublicVendorDetail, VendorCatalog } from '@/lib/customer/types';
 import { VendorCatalog as VendorCatalogView } from '@/components/customer/vendor/vendor-catalog';
 
-export const metadata = { title: 'Vendor Details' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.customerVendor' });
+  return { title: t('title'), description: t('description') };
+}
 
 async function loadVendor(id: string, locale: string) {
   try {

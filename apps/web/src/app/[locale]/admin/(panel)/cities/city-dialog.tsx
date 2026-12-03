@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import { type UpdateCityForm, type UpdateCityInput, updateCitySchema } from '@dhoblio/shared';
+import { type UpdateCityForm, type UpdateCityInput, updateCitySchema } from '@dhoblio/shared/schemas/admin';
 import { Field, applyServerFieldErrors } from '@/components/admin/form';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';

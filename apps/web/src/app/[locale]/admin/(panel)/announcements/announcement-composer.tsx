@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import { AlertTriangle, Loader2, Send, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { ANNOUNCE_CHANNELS, Role, TARGET_ROLES, formatCount } from '@dhoblio/shared';
+import { ANNOUNCE_CHANNELS, TARGET_ROLES } from '@dhoblio/shared/schemas/admin';
+import { Role } from '@dhoblio/shared/enums';
+import { formatCount } from '@dhoblio/shared/money';
 import { Field } from '@/components/admin/form';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -319,7 +321,7 @@ export function AnnouncementComposer({ onClose }: { onClose: () => void }) {
                 <DialogDescription>
                   {t('announcements.confirmBody', {
                     reachable: formatCount(preview.reachable),
-                    channels: channels.map(humanise).join(', '),
+                    channels: channels.map((channel) => humanise(channel)).join(', '),
                   })}
                 </DialogDescription>
               </DialogHeader>

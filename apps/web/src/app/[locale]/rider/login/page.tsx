@@ -3,7 +3,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AuthShell } from '@/components/auth/auth-shell';
 import { OtpSignIn } from '@/components/auth/otp-sign-in';
 
-export const metadata: Metadata = { title: 'Rider sign in' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.riderLogin' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function RiderLoginPage({
   params,

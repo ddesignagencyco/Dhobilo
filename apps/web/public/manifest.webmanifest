@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Dhoblio — Laundry & Dry Cleaning",
+  "short_name": "Dhoblio",
+  "description": "Book laundry and dry cleaning pickup and delivery in Pakistan.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

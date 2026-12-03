@@ -1,6 +1,6 @@
 import { Bike, MapPin, Package } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { formatMoney, fromPaisa, subtractMoney, toPaisa } from '@dhoblio/shared';
+import { formatMoney, fromPaisa, subtractMoney, toPaisa } from '@dhoblio/shared/money';
 import { StatusBadge } from '@/components/admin/status-badge';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

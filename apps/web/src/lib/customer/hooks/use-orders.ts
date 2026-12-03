@@ -1,6 +1,6 @@
 'use client';
 
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@/lib/customer/query-shim';
 import { useEffect, useRef, useState } from 'react';
 import { apiClient } from '@/lib/api/client';
 import { orderQueryKeys } from '../queries';
@@ -108,66 +108,113 @@ export function useReorderOrder() {
   });
 }
 
+export type OrderStreamStatus = 'connecting' | 'live' | 'reconnecting';
+
 export interface UseOrderTrackingResult {
   events: OrderLiveEvent[];
   last: OrderLiveEvent | null;
+  status: OrderStreamStatus;
 }
 
-/**
- * Live order status over SSE through the customer BFF. The BFF attaches the customer's bearer token, which
- * browsers' EventSource cannot send, so the stream is read with fetch. Polling (see useOrderDetail) is the
- * fallback when the stream cannot be kept open.
- */
-export function useOrderTracking(orderId: string | undefined, enabled: boolean) {
+const MAX_STREAM_BACKOFF_MS = 30_000;
+
+function streamBackoff(attempt: number): number {
+  return Math.min(MAX_STREAM_BACKOFF_MS, 1_000 * 2 ** Math.min(attempt - 1, 5)) + Math.round(Math.random() * 250);
+}
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function useOrderTracking(orderId: string | undefined, enabled: boolean): UseOrderTrackingResult {
   const [events, setEvents] = useState<OrderLiveEvent[]>([]);
+  const [status, setStatus] = useState<OrderStreamStatus>('connecting');
   const lastSeqRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!orderId || !enabled) return;
 
-    const controller = new AbortController();
-    let buffer = '';
+    let stopped = false;
+    let attempt = 0;
+    let activeController: AbortController | null = null;
+    let activeReader: ReadableStreamDefaultReader<Uint8Array> | null = null;
 
-    const read = async () => {
-      const response = await fetch(`/api/customer/bff/orders/${orderId}/events`, {
-        headers: {
-          Accept: 'text/event-stream',
-          ...(lastSeqRef.current ? { 'Last-Event-ID': String(lastSeqRef.current) } : {}),
-        },
-        signal: controller.signal,
-        cache: 'no-store',
-      });
-      if (!response.ok || !response.body) throw new Error('Live order updates are unavailable.');
+    const connect = async () => {
+      while (!stopped) {
+        const controller = new AbortController();
+        activeController = controller;
 
-      const reader = response.body.getReader();
-      const push = new TextDecoder();
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += push.decode(value, { stream: true });
-        const blocks = buffer.split(/\r?\n\r?\n/);
-        buffer = blocks.pop() ?? '';
-        for (const block of blocks) {
-          const lines = block.split(/\r?\n/);
-          const dataLines: string[] = [];
-          for (const line of lines) {
-            if (line.startsWith('data:')) dataLines.push(line.slice(5));
+        try {
+          const response = await fetch(`/api/customer/bff/orders/${orderId}/events`, {
+            headers: {
+              Accept: 'text/event-stream',
+              ...(lastSeqRef.current ? { 'Last-Event-ID': String(lastSeqRef.current) } : {}),
+            },
+            signal: controller.signal,
+            cache: 'no-store',
+          });
+
+          if (response.status === 401 || response.status === 403 || response.status === 404) return;
+          if (!response.ok || !response.body) throw new Error('Live order updates are unavailable.');
+
+          attempt = 0;
+          setStatus('live');
+
+          const reader = response.body.getReader();
+          activeReader = reader;
+          const decoder = new TextDecoder();
+          let buffer = '';
+
+          while (!stopped) {
+            const { done, value } = await reader.read();
+            if (done) throw new Error('The live stream closed.');
+
+            buffer += decoder.decode(value, { stream: true });
+            const blocks = buffer.split(/\r?\n\r?\n/);
+            buffer = blocks.pop() ?? '';
+
+            for (const block of blocks) {
+              const dataLines: string[] = [];
+              const idLines: string[] = [];
+              for (const line of block.split(/\r?\n/)) {
+                if (line.startsWith('data:')) dataLines.push(line.slice(5));
+                if (line.startsWith('id:')) idLines.push(line.slice(3).trim());
+              }
+              if (dataLines.length === 0) continue;
+
+              const parsed = JSON.parse(dataLines.join('\n')) as { type?: string; data?: OrderLiveEvent };
+              if (parsed?.type !== 'status' || !parsed.data) continue;
+
+              const event = parsed.data;
+              const announcedSeq = idLines.map(Number).find((seq) => Number.isFinite(seq));
+              const seq = announcedSeq ?? event.seq;
+              if (seq <= (lastSeqRef.current ?? 0)) continue;
+
+              lastSeqRef.current = seq;
+              setEvents((previous) => [...previous.filter((entry) => entry.seq < seq), event]);
+            }
           }
-          if (dataLines.length === 0) continue;
-          const parsed = JSON.parse(dataLines.join('\n')) as { type?: string; data?: OrderLiveEvent };
-          if (parsed?.type !== 'status' || !parsed.data) continue;
-          const event = parsed.data;
-          if (event.seq <= (lastSeqRef.current ?? 0)) continue;
-          lastSeqRef.current = event.seq;
-          setEvents((previous) => [...previous.filter((entry) => entry.seq < event.seq), event]);
+        } catch {
+          if (stopped) return;
+          attempt += 1;
+          setStatus('reconnecting');
+          await wait(streamBackoff(attempt));
+        } finally {
+          activeReader = null;
+          activeController = null;
         }
       }
     };
 
-    void read().catch(() => undefined);
-    return () => controller.abort();
+    void connect();
+
+    return () => {
+      stopped = true;
+      activeController?.abort();
+      if (activeReader) void activeReader.cancel().catch(() => undefined);
+    };
   }, [orderId, enabled]);
 
   const last = events.length > 0 ? (events[events.length - 1] ?? null) : null;
-  return { events, last };
+  return { events, last, status };
 }

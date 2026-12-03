@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from '@/lib/customer/query-shim';
 import { apiClient } from '@/lib/api/client';
 import type { OrderDeliveryLeg } from '@/lib/api/types';
 

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { MessageSquareWarning } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { ComplaintStatus } from '@dhoblio/shared';
+import { ComplaintStatus } from '@dhoblio/shared/enums';
 import { Link } from '@/i18n/navigation';
 import { EnumFilter, FilterBar } from '@/components/admin/filter-bar';
 import { LoadMore } from '@/components/admin/load-more';

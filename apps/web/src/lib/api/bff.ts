@@ -4,7 +4,7 @@ import {
   isSessionErrorCode,
   validationDetails,
   type FieldError,
-} from '@dhoblio/shared';
+} from '@dhoblio/shared/error-codes';
 
 /**
  * The browser's API client. Talks only to this app's own /api/bff proxy, which attaches the access token

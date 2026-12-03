@@ -11,8 +11,8 @@ import {
   REPORT_FORMATS,
   REPORT_TYPES,
   createReportSchema,
-  formatCount,
-} from '@dhoblio/shared';
+} from '@dhoblio/shared/schemas/admin';
+import { formatCount } from '@dhoblio/shared/money';
 import { Field } from '@/components/admin/form';
 import { LoadMore } from '@/components/admin/load-more';
 import { EmptyState, ErrorState, TableSkeleton } from '@/components/admin/states';

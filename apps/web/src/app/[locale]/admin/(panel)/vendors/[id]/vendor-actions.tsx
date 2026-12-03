@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Ban, Check, RotateCcw, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { VendorStatus } from '@dhoblio/shared';
+import { VendorStatus } from '@dhoblio/shared/enums';
 import { ActionDialog } from '@/components/admin/action-dialog';
 import { Button } from '@/components/ui/button';
 import { useAdminMutation } from '@/lib/hooks/use-admin-mutation';

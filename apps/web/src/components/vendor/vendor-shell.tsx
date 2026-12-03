@@ -201,7 +201,7 @@ export function VendorShell({
         >
           <VendorMobileNav restricted={restricted} isOwner={isOwner} vendorName={vendorName} />
 
-          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm">
+          <nav aria-label={t('common.breadcrumb')} className="flex min-w-0 items-center gap-1.5 text-sm">
             <span className="text-muted-foreground hidden max-w-[16rem] truncate sm:inline" data-testid="vendor-name">
               {vendorName}
             </span>

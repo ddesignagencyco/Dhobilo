@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ChevronRight, ReceiptText, RotateCcw } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { formatMoney } from '@dhoblio/shared';
+import { formatMoney } from '@dhoblio/shared/money';
 import { toast } from 'sonner';
 import { Link } from '@/i18n/navigation';
 import { Alert, AlertDescription } from '@/components/ui/alert';

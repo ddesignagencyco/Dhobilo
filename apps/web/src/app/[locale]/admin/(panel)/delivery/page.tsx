@@ -3,7 +3,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader } from '@/components/admin/page-header';
 import { DispatchBoard } from './dispatch-board';
 
-export const metadata: Metadata = { title: 'Dispatch' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.adminDelivery' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function DeliveryPage({
   params,

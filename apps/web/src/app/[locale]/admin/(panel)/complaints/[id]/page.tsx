@@ -13,7 +13,11 @@ import type { AdminComplaint } from '@/lib/api/types';
 import { humanise } from '@/lib/format';
 import { ComplaintConsole } from './complaint-console';
 
-export const metadata: Metadata = { title: 'Complaint' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.adminComplaintDetail' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function ComplaintDetailPage({
   params,

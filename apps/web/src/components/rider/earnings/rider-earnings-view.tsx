@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { TrendingUp, Wallet } from 'lucide-react';
-import { formatMoney, fromPaisa, toPaisa } from '@dhoblio/shared';
-import { useTranslations } from 'next-intl';
+import { BUSINESS_TIMEZONE } from '@dhoblio/shared/constants';
+import { formatMoney, fromPaisa, toPaisa } from '@dhoblio/shared/money';
+import { useLocale, useTranslations } from 'next-intl';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { StatTile } from '@/components/ui/stat-tile';
@@ -22,8 +23,11 @@ function isoDay(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-function dayLabel(day: string, opts: Intl.DateTimeFormatOptions): string {
-  return new Date(`${day}T12:00:00`).toLocaleDateString('en-PK', opts);
+function dayLabel(day: string, opts: Intl.DateTimeFormatOptions, locale: string): string {
+  return new Intl.DateTimeFormat(locale === 'ur' ? 'ur-PK' : 'en-PK', {
+    ...opts,
+    timeZone: BUSINESS_TIMEZONE,
+  }).format(new Date(`${day}T12:00:00Z`));
 }
 
 function Segmented({
@@ -62,6 +66,7 @@ function Segmented({
 }
 
 function Bars({ days, period }: { days: { day: string; jobs: number; earned: string }[]; period: Period }) {
+  const locale = useLocale();
   const [grown, setGrown] = useState(false);
   useEffect(() => {
     const id = requestAnimationFrame(() => setGrown(true));
@@ -83,12 +88,12 @@ function Bars({ days, period }: { days: { day: string; jobs: number; earned: str
               <div
                 className="bg-primary/80 hover:bg-primary w-full rounded-t-md transition-all duration-700 ease-[var(--ease-out)]"
                 style={{ height: grown ? `${pct}%` : '4%', transitionDelay: `${i * 25}ms` }}
-                title={`${dayLabel(d.day, { day: 'numeric', month: 'short' })} · ${formatMoney(d.earned)}`}
+                title={`${dayLabel(d.day, { day: 'numeric', month: 'short' }, locale)} · ${formatMoney(d.earned)}`}
               />
             </div>
             {period === 'week' ? (
               <span className="text-muted-foreground text-[10px] font-medium">
-                {dayLabel(d.day, { weekday: 'narrow' })}
+                {dayLabel(d.day, { weekday: 'narrow' }, locale)}
               </span>
             ) : null}
           </div>
@@ -100,6 +105,7 @@ function Bars({ days, period }: { days: { day: string; jobs: number; earned: str
 
 export function RiderEarningsView() {
   const t = useTranslations('rider.earnings');
+  const locale = useLocale();
   const [period, setPeriod] = useState<Period>('week');
 
   const range = useMemo(() => {
@@ -178,7 +184,7 @@ export function RiderEarningsView() {
                     <li key={d.day} className="flex items-center justify-between gap-3 px-4 py-3.5">
                       <div>
                         <p className="text-sm font-medium">
-                          {dayLabel(d.day, { weekday: 'short', day: 'numeric', month: 'short' })}
+                          {dayLabel(d.day, { weekday: 'short', day: 'numeric', month: 'short' }, locale)}
                         </p>
                         <p className="text-muted-foreground text-xs">{t('jobsCount', { count: d.jobs })}</p>
                       </div>

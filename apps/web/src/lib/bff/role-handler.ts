@@ -1,4 +1,7 @@
 import { NextResponse } from 'next/server';
+import { hasLocale } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+import { routing } from '@/i18n/routing';
 import { API_BASE_URL } from '@/lib/api/config';
 import { ApiError } from '@/lib/api/errors';
 import { type Session, accessTokenIsFresh } from '@/lib/auth/session';
@@ -19,6 +22,11 @@ const FORWARDED_RESPONSE_HEADERS = ['content-type', 'content-disposition', 'retr
 
 const MUTATING = new Set(['POST', 'PATCH', 'PUT', 'DELETE']);
 
+function requestLocale(request: Request) {
+  const header = request.headers.get('accept-language')?.split(',')[0]?.trim().split(';')[0]?.split('-')[0];
+  return header && hasLocale(routing.locales, header) ? header : routing.defaultLocale;
+}
+
 function originAllowed(request: Request): boolean {
   const origin = request.headers.get('origin');
   if (!origin) return true;
@@ -28,13 +36,14 @@ function originAllowed(request: Request): boolean {
 export function createRoleBffHandler(role: RoleSessionStore) {
   return async function handler(request: Request, context: { params: Promise<{ path: string[] }> }) {
     const { path } = await context.params;
+    const t = await getTranslations({ locale: requestLocale(request), namespace: 'errors' });
 
     if (MUTATING.has(request.method) && !originAllowed(request)) {
       return NextResponse.json(
         {
           error: {
             code: 'CSRF_ORIGIN',
-            message: 'That request did not come from the customer app.',
+            message: t('csrfOrigin'),
           },
         },
         { status: 403 },
@@ -47,7 +56,7 @@ export function createRoleBffHandler(role: RoleSessionStore) {
         {
           error: {
             code: 'UNAUTHENTICATED',
-            message: 'Your session expired. Please sign in again.',
+            message: t('sessionExpired'),
           },
         },
         { status: 401 },
@@ -65,7 +74,7 @@ export function createRoleBffHandler(role: RoleSessionStore) {
           {
             error: {
               code: 'UNAUTHENTICATED',
-              message: 'Your session expired. Please sign in again.',
+              message: t('sessionExpired'),
             },
           },
           { status: status === 403 ? 401 : status },
@@ -101,7 +110,7 @@ export function createRoleBffHandler(role: RoleSessionStore) {
         {
           error: {
             code: 'API_UNREACHABLE',
-            message: 'Could not reach the Dhoblio API.',
+            message: t('unreachable'),
           },
         },
         { status: 502 },

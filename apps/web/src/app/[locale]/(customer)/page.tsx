@@ -8,7 +8,11 @@ import { SearchBar } from '@/components/customer/search-bar';
 import { ServiceChips } from '@/components/customer/service-chips';
 import { DiscoveryView } from '@/components/customer/discovery/discovery-view';
 
-export const metadata: Metadata = { title: 'Home' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.customerHome' });
+  return { title: t('title'), description: t('description') };
+}
 
 function partOfDay(): 'Morning' | 'Afternoon' | 'Evening' {
   const hour = Number(

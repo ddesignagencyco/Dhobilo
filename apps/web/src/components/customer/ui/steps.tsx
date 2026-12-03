@@ -1,10 +1,12 @@
 import { Check } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 
 /** Checkout progress: done steps get a tick, the current one is highlighted, the rest stay quiet. */
 export function Steps({ steps, current }: { steps: string[]; current: number }) {
+  const t = useTranslations('customer.steps');
   return (
-    <ol className="grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label="Progress">
+    <ol className="grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label={t('progress')}>
       {steps.map((label, index) => {
         const done = index < current;
         const active = index === current;

@@ -1,8 +1,13 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { RiderEarningsView } from '@/components/rider/earnings/rider-earnings-view';
 import { PageHeader } from '@/components/ui/page-header';
 
-export const metadata = { title: 'My Earnings' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.riderEarnings' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function RiderEarningsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

@@ -2,7 +2,7 @@
 
 import { ArrowRight, ShoppingBag } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { formatMoney, fromPaisa } from '@dhoblio/shared';
+import { formatMoney, fromPaisa } from '@dhoblio/shared/money';
 import type { Cart } from '@dhoblio/shared';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 import { Button } from '@/components/ui/button';

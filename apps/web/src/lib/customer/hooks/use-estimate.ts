@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from '@/lib/customer/query-shim';
 import type { Cart } from '@dhoblio/shared';
 import { apiClient } from '@/lib/api/client';
 import { checkoutQueryKeys } from '../queries';

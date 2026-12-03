@@ -136,7 +136,7 @@ export function AddressForm({ cityId, defaultLat, defaultLng, onCreated, onCance
 
       {createAddress.isError ? (
         <Alert variant="destructive">
-          <AlertDescription>{createAddress.error.message}</AlertDescription>
+          <AlertDescription>{createAddress.error?.message}</AlertDescription>
         </Alert>
       ) : null}
 

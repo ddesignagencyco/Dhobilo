@@ -102,6 +102,25 @@ jobs:
           # Not contacted during a build; set so the config's zod-free fallback is never the one used.
           API_BASE_URL: http://localhost:4000/api/v1
 
+      - name: Install Playwright browsers
+        run: npm exec -w @dhoblio/web -- playwright install --with-deps chromium
+
+      - name: Web E2E tests
+        run: npm run test:e2e -w @dhoblio/web
+
+      - name: Lighthouse CI
+        run: npm run lighthouse -w @dhoblio/web
+        env:
+          NODE_ENV: development
+
+      - name: Route JS budget
+        run: npm run budget -w @dhoblio/web
+
+      - name: Lighthouse CI (order path)
+        run: npm run lighthouse:order -w @dhoblio/web
+        env:
+          NODE_ENV: production
+
       - name: Export OpenAPI document
         run: npm run openapi -w @dhoblio/api
 

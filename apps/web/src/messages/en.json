@@ -1,4 +1,8 @@
 {
+  "metadata": {
+    "appName": "Dhoblio",
+    "description": "Laundry and dry cleaning, picked up from your door."
+  },
   "common": {
     "appName": "Dhoblio",
     "adminPanel": "Admin",
@@ -60,7 +64,8 @@
     "customer": "Customer",
     "requestId": "Request ID",
     "showing": "Showing {count} of {total}",
-    "selected": "{count} selected"
+    "selected": "{count} selected",
+    "breadcrumb": "Breadcrumb"
   },
   "errors": {
     "title": "Something went wrong",
@@ -74,7 +79,8 @@
     "forbiddenBody": "Your admin role does not have access to this area.",
     "sessionExpired": "Your session expired. Please sign in again.",
     "notAdmin": "That account is not an admin account.",
-    "traceHint": "Quote this request ID when asking for help:"
+    "traceHint": "Quote this request ID when asking for help:",
+    "csrfOrigin": "That request did not come from this app."
   },
   "login": {
     "title": "Admin sign-in",
@@ -859,6 +865,9 @@
       "ridersOnTheWay": "Rider on the way",
       "rider": "Rider",
       "riderLocation": "Live rider location",
+      "liveConnecting": "Connecting to live updates…",
+      "liveConnected": "Live updates connected",
+      "liveReconnecting": "Reconnecting to live updates…",
       "status": {
         "placed": "Placed",
         "accepted": "Accepted",
@@ -962,7 +971,10 @@
       "sms": "SMS",
       "smsDescription": "Text messages for key order updates.",
       "email": "Email",
-      "emailDescription": "Receipts and summaries by email."
+      "emailDescription": "Receipts and summaries by email.",
+      "pushHint": "Allow notifications to get live order alerts.",
+      "saving": "Saving…",
+      "saved": "Preferences saved."
     },
     "services": {
       "all": "All",
@@ -971,6 +983,9 @@
       "DRY_CLEAN": "Dry Cleaning",
       "IRON_ONLY": "Ironing",
       "title": "Service"
+    },
+    "steps": {
+      "progress": "Progress"
     }
   },
   "vendor": {
@@ -1764,5 +1779,231 @@
     "viewAll": "View all",
     "vsPrevious": "vs previous {days} days",
     "noOrders": "No orders yet."
+  },
+  "complaint": {
+    "category": "Issue Category",
+    "categoryPlaceholder": "Select issue type",
+    "description": "Description",
+    "descriptionPlaceholder": "Describe the issue...",
+    "submit": "File Complaint",
+    "registered": "Complaint registered",
+    "reviewHint": "We will review this within 24 hours",
+    "categories": {
+      "QUALITY": "Quality Issue",
+      "DELAYED": "Delayed Delivery",
+      "WRONG_ITEM": "Wrong Item",
+      "DAMAGE": "Damage",
+      "OTHER": "Other"
+    }
+  },
+  "review": {
+    "rate": "Rate this order",
+    "star": "Rate {rating} stars",
+    "comments": "Additional comments",
+    "commentsPlaceholder": "Share your experience...",
+    "submit": "Submit Review",
+    "thanks": "Thank you for your review!"
+  },
+  "referral": {
+    "shareEarn": "Share & Earn",
+    "yourEarnings": "Your Earnings",
+    "referrals": "Referrals",
+    "code": "Your Referral Code",
+    "link": "Referral Link",
+    "share": "Share",
+    "howItWorks": "How it Works",
+    "step1": "Share your code with friends",
+    "step2": "They sign up and place their first order",
+    "step3": "You earn Rs. {amount} per referral"
+  },
+  "pageMeta": {
+    "customerLogin": {
+      "title": "Customer sign in",
+      "description": "Sign in with your phone number to track orders."
+    },
+    "riderLogin": {
+      "title": "Rider sign in",
+      "description": "Sign in to view your delivery jobs."
+    },
+    "adminLogin": {
+      "title": "Admin sign in",
+      "description": "Sign in to manage platform operations."
+    },
+    "customerHome": {
+      "title": "Home",
+      "description": "Browse laundries near you and place an order."
+    },
+    "customerCart": {
+      "title": "Cart",
+      "description": "Review your cart before checkout."
+    },
+    "customerCheckout": {
+      "title": "Checkout",
+      "description": "Choose address, slots, and place your order."
+    },
+    "customerDiscovery": {
+      "title": "Discover vendors",
+      "description": "Find laundry services near you."
+    },
+    "customerOrders": {
+      "title": "Orders",
+      "description": "Track your active and past orders."
+    },
+    "customerOrderDetail": {
+      "title": "Order",
+      "description": "View order details and progress."
+    },
+    "customerProfile": {
+      "title": "Profile",
+      "description": "Manage your details, addresses, and notifications."
+    },
+    "customerVendor": {
+      "title": "Vendor details",
+      "description": "Browse services and pricing from this vendor."
+    },
+    "riderHome": {
+      "title": "Jobs",
+      "description": "View and manage delivery jobs."
+    },
+    "riderEarnings": {
+      "title": "Earnings",
+      "description": "Track your delivery earnings."
+    },
+    "riderCod": {
+      "title": "Cash on delivery",
+      "description": "Track cash collected from deliveries."
+    },
+    "riderJob": {
+      "title": "Job details",
+      "description": "View and update job progress."
+    },
+    "riderProfile": {
+      "title": "Profile",
+      "description": "View and manage your rider profile."
+    },
+    "riderRegister": {
+      "title": "Register as rider",
+      "description": "Apply to deliver with Dhoblio."
+    },
+    "shopLogin": {
+      "title": "Shop sign in",
+      "description": "Sign in to manage your shop."
+    },
+    "shopOrders": {
+      "title": "Orders",
+      "description": "Manage incoming and active shop orders."
+    },
+    "shopOrderDetail": {
+      "title": "Order",
+      "description": "View and update shop order details."
+    },
+    "shopCatalog": {
+      "title": "Catalog",
+      "description": "Manage your services and prices."
+    },
+    "shopEarnings": {
+      "title": "Earnings",
+      "description": "View your shop earnings."
+    },
+    "shopHours": {
+      "title": "Hours",
+      "description": "Manage your shop hours and availability."
+    },
+    "shopLedger": {
+      "title": "Ledger",
+      "description": "View your shop ledger."
+    },
+    "shopPayouts": {
+      "title": "Payouts",
+      "description": "Manage your payout requests."
+    },
+    "shopRegister": {
+      "title": "Register shop",
+      "description": "Register your shop on Dhoblio."
+    },
+    "shopSettings": {
+      "title": "Settings",
+      "description": "Manage your shop settings."
+    },
+    "shopStaff": {
+      "title": "Staff",
+      "description": "Manage your shop staff."
+    },
+    "adminDashboard": {
+      "title": "Dashboard",
+      "description": "Overview of platform activity."
+    },
+    "adminOrders": {
+      "title": "Orders",
+      "description": "View and manage platform orders."
+    },
+    "adminOrderDetail": {
+      "title": "Order",
+      "description": "View order details."
+    },
+    "adminVendors": {
+      "title": "Vendors",
+      "description": "Manage vendor applications and accounts."
+    },
+    "adminVendorDetail": {
+      "title": "Vendor",
+      "description": "View vendor details."
+    },
+    "adminRiders": {
+      "title": "Riders",
+      "description": "Manage rider applications and accounts."
+    },
+    "adminDelivery": {
+      "title": "Dispatch",
+      "description": "Manage delivery dispatch."
+    },
+    "adminCod": {
+      "title": "Cash collection",
+      "description": "Track cash collection."
+    },
+    "adminPayouts": {
+      "title": "Payouts",
+      "description": "Manage payout requests."
+    },
+    "adminComplaints": {
+      "title": "Complaints",
+      "description": "Manage customer complaints."
+    },
+    "adminComplaintDetail": {
+      "title": "Complaint",
+      "description": "View complaint details."
+    },
+    "adminAdmins": {
+      "title": "Admin users",
+      "description": "Manage admin users."
+    },
+    "adminAudit": {
+      "title": "Audit log",
+      "description": "View admin audit log."
+    },
+    "adminAnnouncements": {
+      "title": "Announcements",
+      "description": "Manage announcements."
+    },
+    "adminQueues": {
+      "title": "Queues",
+      "description": "Monitor background queues."
+    },
+    "adminReports": {
+      "title": "Reports",
+      "description": "View platform reports."
+    },
+    "adminCities": {
+      "title": "Cities",
+      "description": "Manage supported cities."
+    },
+    "adminCommission": {
+      "title": "Commission",
+      "description": "Manage commission rules."
+    },
+    "adminPromos": {
+      "title": "Promos",
+      "description": "Manage promo codes."
+    }
   }
 }

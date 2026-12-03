@@ -5,7 +5,11 @@ import { currentAdmin } from '@/lib/api/server';
 import { fetchNavCounts } from '@/lib/admin/counts';
 import { AnalyticsDashboard } from './analytics-dashboard';
 
-export const metadata: Metadata = { title: 'Dashboard' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.adminDashboard' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function AnalyticsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

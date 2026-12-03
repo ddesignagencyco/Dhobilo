@@ -1,4 +1,8 @@
 {
+  "metadata": {
+    "appName": "ڈھوبلیو",
+    "description": "لانڈری اور ڈرائی کلیننگ، آپ کے دروازے سے پک اپ اور ڈیلیوری۔"
+  },
   "common": {
     "appName": "ڈھوبلیو",
     "adminPanel": "Admin",
@@ -60,7 +64,8 @@
     "customer": "Customer",
     "requestId": "Request ID",
     "showing": "Showing {count} of {total}",
-    "selected": "{count} selected"
+    "selected": "{count} selected",
+    "breadcrumb": "بریڈ کرمب"
   },
   "errors": {
     "title": "Something went wrong",
@@ -74,7 +79,8 @@
     "forbiddenBody": "Your admin role does not have access to this area.",
     "sessionExpired": "Your session expired. Please sign in again.",
     "notAdmin": "That account is not an admin account.",
-    "traceHint": "Quote this request ID when asking for help:"
+    "traceHint": "Quote this request ID when asking for help:",
+    "csrfOrigin": "یہ درخواست اس ایپ سے نہیں آئی۔"
   },
   "login": {
     "title": "ایڈمن سائن اِن",
@@ -879,6 +885,9 @@
       "reorderError": "دوبارہ آرڈر نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
       "rider": "رائیڈر",
       "riderLocation": "رائیڈر کی لوکیشن",
+      "liveConnecting": "لائیو اپ ڈیٹس سے جڑ رہے ہیں…",
+      "liveConnected": "لائیو اپ ڈیٹس جڑ گئے ہیں",
+      "liveReconnecting": "لائیو اپ ڈیٹس سے دوبارہ جڑ رہے ہیں…",
       "ridersOnTheWay": "آپ کا رائیڈر راستے میں ہے",
       "tabActive": "جاری",
       "tabCompleted": "پرانے",
@@ -915,12 +924,12 @@
       "email": "ای میل",
       "emailDescription": "رسیدیں اور خلاصے ای میل پر۔",
       "pushTitle": "Push notifications",
-      "pushHint": "Allow notifications to get live order alerts.",
+      "pushHint": "آرڈر کی لائیو اپ ڈیٹس کے لیے نوٹیفکیشنز کی اجازت دیں۔",
       "pushEnable": "Enable",
       "pushGranted": "Allowed",
       "pushDenied": "Blocked",
-      "saving": "Saving…",
-      "saved": "Preferences saved.",
+      "saving": "محفوظ ہو رہا ہے…",
+      "saved": "ترجیحات محفوظ ہو گئیں۔",
       "pushPermissionHint": "ہم صرف آپ کے پہلے آرڈر کے بعد پوچھیں گے۔"
     },
     "profile": {
@@ -974,6 +983,9 @@
       "DRY_CLEAN": "ڈرائی کلیننگ",
       "IRON_ONLY": "استری",
       "title": "سروس"
+    },
+    "steps": {
+      "progress": "پیش رفت"
     }
   },
   "vendor": {
@@ -1767,5 +1779,231 @@
     "viewAll": "View all",
     "vsPrevious": "vs previous {days} days",
     "noOrders": "No orders yet."
+  },
+  "complaint": {
+    "category": "مسئلے کی قسم",
+    "categoryPlaceholder": "مسئلے کی قسم منتخب کریں",
+    "description": "تفصیل",
+    "descriptionPlaceholder": "مسئلہ بیان کریں...",
+    "submit": "شکایت درج کریں",
+    "registered": "شکایت درج ہو گئی",
+    "reviewHint": "ہم 24 گھنٹے کے اندر اس کا جائزہ لیں گے",
+    "categories": {
+      "QUALITY": "کوالٹی کا مسئلہ",
+      "DELAYED": "ڈیلیوری میں تاخیر",
+      "WRONG_ITEM": "غلط آئٹم",
+      "DAMAGE": "نقصان",
+      "OTHER": "دیگر"
+    }
+  },
+  "review": {
+    "rate": "اس آرڈر کی درجہ بندی کریں",
+    "star": "{rating} ستاروں کی درجہ بندی",
+    "comments": "اضافی رائے",
+    "commentsPlaceholder": "اپنا تجربہ بتائیں...",
+    "submit": "جائزہ جمع کریں",
+    "thanks": "آپ کے جائزے کا شکریہ!"
+  },
+  "referral": {
+    "shareEarn": "شیئر کریں اور کمائیں",
+    "yourEarnings": "آپ کی کمائی",
+    "referrals": "ریفرلز",
+    "code": "آپ کا ریفرل کوڈ",
+    "link": "ریفرل لنک",
+    "share": "شیئر کریں",
+    "howItWorks": "یہ کیسے کام کرتا ہے",
+    "step1": "اپنا کوڈ دوستوں کے ساتھ شیئر کریں",
+    "step2": "وہ سائن اپ کریں اور اپنا پہلا آرڈر دیں",
+    "step3": "آپ کو ہر ریفرل پر Rs. {amount} ملیں گے"
+  },
+  "pageMeta": {
+    "customerLogin": {
+      "title": "کسٹمر سائن اِن",
+      "description": "آرڈرز ٹریک کرنے کے لیے فون نمبر سے سائن اِن کریں۔"
+    },
+    "riderLogin": {
+      "title": "رائیڈر سائن اِن",
+      "description": "ڈیلیوری جابز دیکھنے کے لیے سائن اِن کریں۔"
+    },
+    "adminLogin": {
+      "title": "ایڈمن سائن اِن",
+      "description": "پلیٹ فارم کے آپریشنز منیج کرنے کے لیے سائن اِن کریں۔"
+    },
+    "customerHome": {
+      "title": "ہوم",
+      "description": "اپنے قریب لانڈریز دیکھیں اور آرڈر دیں۔"
+    },
+    "customerCart": {
+      "title": "کارٹ",
+      "description": "چیک آؤٹ سے پہلے اپنی کارٹ دیکھیں۔"
+    },
+    "customerCheckout": {
+      "title": "چیک آؤٹ",
+      "description": "پتہ، وقت منتخب کریں اور آرڈر دیں۔"
+    },
+    "customerDiscovery": {
+      "title": "دکانیں تلاش کریں",
+      "description": "اپنے قریب لانڈری سروسز تلاش کریں۔"
+    },
+    "customerOrders": {
+      "title": "آرڈرز",
+      "description": "اپنے جاری اور پچھلے آرڈرز ٹریک کریں۔"
+    },
+    "customerOrderDetail": {
+      "title": "آرڈر",
+      "description": "آرڈر کی تفصیل اور پیش رفت دیکھیں۔"
+    },
+    "customerProfile": {
+      "title": "پروفائل",
+      "description": "اپنی تفصیلات، پتے اور نوٹیفکیشنز سنبھالیں۔"
+    },
+    "customerVendor": {
+      "title": "دکان کی تفصیل",
+      "description": "اس دکان کی سروسز اور قیمتیں دیکھیں۔"
+    },
+    "riderHome": {
+      "title": "جابز",
+      "description": "ڈیلیوری جابز دیکھیں اور سنبھالیں۔"
+    },
+    "riderEarnings": {
+      "title": "کمائی",
+      "description": "اپنی ڈیلیوری کمائی ٹریک کریں۔"
+    },
+    "riderCod": {
+      "title": "کیش آن ڈیلیوری",
+      "description": "ڈیلیوری سے وصول شدہ کیش ٹریک کریں۔"
+    },
+    "riderJob": {
+      "title": "جاب کی تفصیل",
+      "description": "جاب کی پیش رفت دیکھیں اور اپ ڈیٹ کریں۔"
+    },
+    "riderProfile": {
+      "title": "پروفائل",
+      "description": "اپنی رائیڈر پروفائل دیکھیں اور سنبھالیں۔"
+    },
+    "riderRegister": {
+      "title": "رائیڈر رجسٹریشن",
+      "description": "ڈھوبلیو کے ساتھ ڈیلیوری کے لیے درخواست دیں۔"
+    },
+    "shopLogin": {
+      "title": "دکان سائن اِن",
+      "description": "اپنی دکان سنبھالنے کے لیے سائن اِن کریں۔"
+    },
+    "shopOrders": {
+      "title": "آرڈرز",
+      "description": "آنے والے اور جاری دکان کے آرڈرز سنبھالیں۔"
+    },
+    "shopOrderDetail": {
+      "title": "آرڈر",
+      "description": "دکان کے آرڈر کی تفصیل دیکھیں اور اپ ڈیٹ کریں۔"
+    },
+    "shopCatalog": {
+      "title": "کیٹلاگ",
+      "description": "اپنی سروسز اور قیمتیں سنبھالیں۔"
+    },
+    "shopEarnings": {
+      "title": "کمائی",
+      "description": "اپنی دکان کی کمائی دیکھیں۔"
+    },
+    "shopHours": {
+      "title": "اوقات",
+      "description": "اپنی دکان کے اوقات اور دستیابی سنبھالیں۔"
+    },
+    "shopLedger": {
+      "title": "لیجر",
+      "description": "اپنی دکان کا لیجر دیکھیں۔"
+    },
+    "shopPayouts": {
+      "title": "ادائیگیاں",
+      "description": "اپنی ادائیگی کی درخواستیں سنبھالیں۔"
+    },
+    "shopRegister": {
+      "title": "دکان رجسٹر کریں",
+      "description": "ڈھوبلیو پر اپنی دکان رجسٹر کریں۔"
+    },
+    "shopSettings": {
+      "title": "سیٹنگز",
+      "description": "اپنی دکان کی سیٹنگز سنبھالیں۔"
+    },
+    "shopStaff": {
+      "title": "عملہ",
+      "description": "اپنے دکان کے عملے کو سنبھالیں۔"
+    },
+    "adminDashboard": {
+      "title": "ڈیش بورڈ",
+      "description": "پلیٹ فارم کی سرگرمی کا جائزہ۔"
+    },
+    "adminOrders": {
+      "title": "آرڈرز",
+      "description": "پلیٹ فارم کے آرڈرز دیکھیں اور سنبھالیں۔"
+    },
+    "adminOrderDetail": {
+      "title": "آرڈر",
+      "description": "آرڈر کی تفصیل دیکھیں۔"
+    },
+    "adminVendors": {
+      "title": "دکانیں",
+      "description": "دکانوں کی درخواستیں اور اکاؤنٹس سنبھالیں۔"
+    },
+    "adminVendorDetail": {
+      "title": "دکان",
+      "description": "دکان کی تفصیل دیکھیں۔"
+    },
+    "adminRiders": {
+      "title": "رائیڈرز",
+      "description": "رائیڈرز کی درخواستیں اور اکاؤنٹس سنبھالیں۔"
+    },
+    "adminDelivery": {
+      "title": "ڈسپیچ",
+      "description": "ڈیلیوری ڈسپیچ سنبھالیں۔"
+    },
+    "adminCod": {
+      "title": "کیش وصولی",
+      "description": "کیش وصولی ٹریک کریں۔"
+    },
+    "adminPayouts": {
+      "title": "ادائیگیاں",
+      "description": "ادائیگی کی درخواستیں سنبھالیں۔"
+    },
+    "adminComplaints": {
+      "title": "شکایات",
+      "description": "کسٹمر شکایات سنبھالیں۔"
+    },
+    "adminComplaintDetail": {
+      "title": "شکایت",
+      "description": "شکایت کی تفصیل دیکھیں۔"
+    },
+    "adminAdmins": {
+      "title": "ایڈمن صارفین",
+      "description": "ایڈمن صارفین سنبھالیں۔"
+    },
+    "adminAudit": {
+      "title": "آڈٹ لاگ",
+      "description": "ایڈمن آڈٹ لاگ دیکھیں۔"
+    },
+    "adminAnnouncements": {
+      "title": "اعلانات",
+      "description": "اعلانات سنبھالیں۔"
+    },
+    "adminQueues": {
+      "title": "قطاریں",
+      "description": "بیک گراؤنڈ قطاروں کی نگرانی کریں۔"
+    },
+    "adminReports": {
+      "title": "رپورٹس",
+      "description": "پلیٹ فارم رپورٹس دیکھیں۔"
+    },
+    "adminCities": {
+      "title": "شہر",
+      "description": "معاون شہروں کو سنبھالیں۔"
+    },
+    "adminCommission": {
+      "title": "کمیشن",
+      "description": "کمیشن کے قواعد سنبھالیں۔"
+    },
+    "adminPromos": {
+      "title": "پروموز",
+      "description": "پرومو کوڈز سنبھالیں۔"
+    }
   }
 }

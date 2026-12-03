@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Building2, Pencil } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { formatMoney } from '@dhoblio/shared';
+import { formatMoney } from '@dhoblio/shared/money';
 import { ActionDialog } from '@/components/admin/action-dialog';
 import { ErrorState, TableSkeleton } from '@/components/admin/states';
 import { Badge } from '@/components/ui/badge';

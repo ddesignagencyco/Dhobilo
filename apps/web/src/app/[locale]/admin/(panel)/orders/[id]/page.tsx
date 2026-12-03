@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { TERMINAL_ORDER_STATUSES } from '@dhoblio/shared';
+import { TERMINAL_ORDER_STATUSES } from '@dhoblio/shared/enums';
 import { Link } from '@/i18n/navigation';
 import { PageHeader } from '@/components/admin/page-header';
 import { StatusBadge } from '@/components/admin/status-badge';
@@ -13,7 +13,11 @@ import type { AdminOrderDetail, DeliveryJob, OrderDeliveryLeg, OrderTimelineEntr
 import { CancelOrderButton } from './cancel-order';
 import { OrderDetailCards } from './order-detail-cards';
 
-export const metadata: Metadata = { title: 'Order' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.adminOrderDetail' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Store } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { VendorStatus } from '@dhoblio/shared';
+import { VendorStatus } from '@dhoblio/shared/enums';
 import { Link } from '@/i18n/navigation';
 import { CityFilter, EnumFilter, FilterBar, SearchFilter } from '@/components/admin/filter-bar';
 import { LoadMore } from '@/components/admin/load-more';

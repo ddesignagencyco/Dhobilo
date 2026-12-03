@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { Plus, Power, Ticket, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { DiscountType, formatMoney, formatRatePct } from '@dhoblio/shared';
+import { DiscountType } from '@dhoblio/shared/enums';
+import { formatMoney, formatRatePct } from '@dhoblio/shared/money';
 import { ActionDialog } from '@/components/admin/action-dialog';
 import { CityFilter, FilterBar, SearchFilter } from '@/components/admin/filter-bar';
 import { LoadMore } from '@/components/admin/load-more';

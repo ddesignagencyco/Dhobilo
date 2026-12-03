@@ -17,18 +17,20 @@
 
 | Phase | Name | Target | Done / Total | Status |
 |---|---|---|---|---|
-| 0 | Foundation & DevOps | Wk 1–2 | {{P0}} | ⬜ Not started |
-| 1 | Auth, Users & Addresses | Wk 3–4 | {{P1}} | ⬜ Not started |
-| 2 | Vendor Onboarding, Approval & Catalog | Wk 5–7 | {{P2}} | ⬜ Not started |
-| 3 | Discovery, Cart & Order Placement | Wk 8–10 | {{P3}} | ⬜ Not started |
-| 4 | Order Lifecycle, Vendor Ops & Notifications | Wk 11–13 | {{P4}} | ⬜ Not started |
-| 5 | Rider / Delivery Module | Wk 14–16 | {{P5}} | ⬜ Not started |
-| 6 | Payments, COD, Commission & Payouts | Wk 17–20 | {{P6}} | ⬜ Not started |
-| 7 | Reviews, Complaints, Promos & Referrals | Wk 21–22 | {{P7}} | ⬜ Not started |
-| 8 | Admin Analytics, Reports & Announcements | Wk 23–24 | {{P8}} | ⬜ Not started |
-| 9 | Hardening: Performance, Security, k6 | Wk 25–27 | {{P9}} | ⬜ Not started |
-| 10 | UAT, Pilot Launch & Handover | Wk 28–30 | {{P10}} | ⬜ Not started |
-| | **Total** | ~30 wks | {{TOTAL}} | |
+| 0 | Foundation & DevOps | Wk 1–2 | 10/29 | 🟦 In progress |
+| 1 | Auth, Users & Addresses | Wk 3–4 | 15/20 | 🟦 In progress |
+| 2 | Vendor Onboarding, Approval & Catalog | Wk 5–7 | 13/23 | 🟦 In progress |
+| 3 | Discovery, Cart & Order Placement | Wk 8–10 | 10/23 | 🟦 In progress |
+| 4 | Order Lifecycle, Vendor Ops & Notifications | Wk 11–13 | 16/22 | 🟦 In progress |
+| 5 | Rider / Delivery Module | Wk 14–16 | 14/22 | 🟦 In progress |
+| 6 | Payments, COD, Commission & Payouts | Wk 17–20 | 14/26 | 🟦 In progress |
+| 7 | Reviews, Complaints, Promos & Referrals | Wk 21–22 | 9/17 | 🟦 In progress |
+| 8 | Admin Analytics, Reports & Announcements | Wk 23–24 | 13/14 | 🟦 In progress |
+| 9 | Hardening: Performance, Security, k6 | Wk 25–27 | 5/24 | 🟦 In progress |
+| 10 | UAT, Pilot Launch & Handover | Wk 28–30 | 1/16 | 🟦 In progress |
+| | **Total** | ~30 wks | 120/241 | |
+
+Cross-phase tracks: **0/5** checked; the message-catalog guard now covers **1,687** keys in each locale.
 
 > Timeline is a starting estimate for a small team (2 BE, 2 FE, 1 QA/DevOps part-time). Phases 0–1 are strictly sequential. After Phase 2, BE and FE can run in parallel per phase. **Start payment-gateway merchant onboarding, WhatsApp BSP template approval, and SMS gateway contracts in Week 1**; they have long lead times and block Phases 1, 4, 6.
 
@@ -70,12 +72,12 @@
 - [x] **FE-0.4** Typed API client generated from OpenAPI; token refresh interceptor; error-code → message mapping (types generated from OpenAPI and checked in CI; tokens held server-side with a BFF proxy, refresh-rotation-safe; error codes mapped to behaviour, server message shown otherwise)
 - [x] **FE-0.5** App shells: customer (bottom nav), rider, vendor (sidebar), admin (sidebar); locale switcher (admin shell with sidebar driven by the permission matrix plus locale switcher; the other three shells are not started)
 - [x] **FE-0.6** Route guard middleware by role; global error and not-found pages; offline banner (route guard in proxy.ts by role, redirect with return path, 404 handling)
-- [ ] **FE-0.7** PWA baseline: manifest, icons, service-worker with app-shell caching
+- [x] **FE-0.7** PWA baseline: manifest, icons, service-worker with app-shell caching (manifest, SVG icon, offline page and `/sw.js` wired into the locale layout; private/auth/admin routes are excluded from the cache and the worker is registered from a client provider)
 - [x] **FE-0.8** TanStack Query setup, form stack (React Hook Form + zod from `packages/shared`) (TanStack Query with admin-appropriate defaults; React Hook Form + zod schemas in packages/shared)
-- [ ] **FE-0.9** Playwright setup (en + ur projects) + Lighthouse CI config with 3G throttling and JS budget
+- [x] **FE-0.9** Playwright setup (en + ur projects) + Lighthouse CI config with 3G throttling and JS budget (12 Playwright checks green across en/ur with a mock OTP API and `/health/ready` smoke; LHCI runs the login shell under simulated 3G with a script transfer budget; SEO is off because every app route is deliberately `noindex`)
 
 ### QA
-- [ ] **QA-0.1** Smoke e2e: web loads, calls `/health/ready`, renders in both locales
+- [x] **QA-0.1** Smoke e2e: web loads, calls `/health/ready`, renders in both locales (locale shell, route guard, PWA assets, OTP sign-in and the `/health/ready` assertion are covered in en/ur)
 
 **Exit criteria:** `docker compose up` brings up everything; CI green; migration + seed run clean; en/ur shell renders; Swagger available.
 
@@ -178,7 +180,7 @@
 - [ ] **FE-3.7** Checkout screen: address, slots, payment selector (COD enabled; others "coming soon"), notes, place order
 - [ ] **FE-3.8** Resilient submit: draft persisted in IndexedDB, retry with same idempotency key, pending/confirmed states, never double-submits
 - [ ] **FE-3.9** Order confirmation screen + order list/detail (basic)
-- [ ] **FE-3.10** Route-level JS budget check in CI for discovery → checkout (≤ ~170 KB gz/route)
+- [ ] **FE-3.10** Route-level JS budget check in CI for discovery → checkout (≤ ~170 KB gz/route) (PARTIAL: production-HTML gate now measures discovery/cart/checkout; actuals are 301.9/297.4/302.4 KB gz, so the hard 170 KB budget fails)
 
 ### QA
 - [ ] **QA-3.1** Playwright: discover → cart → estimate → slots → place order (en + ur)
@@ -390,7 +392,7 @@
 - [ ] **QA-9.4** k6 `stress.js` — record breaking point; confirm graceful degradation and no data corruption (script written, not yet run)
 - [ ] **QA-9.5** k6 `soak.js` (2–4 h) — no memory/connection leaks, queue depth stable (script and watcher written, not yet run)
 - [ ] **QA-9.6** Chaos tests: kill API mid-order, Redis restart, DB failover, gateway timeout; no lost orders/payments (SRS §7 Reliability)
-- [ ] **QA-9.7** Lighthouse CI on throttled 3G for the order path: interactive < 3 s (SRS §7 Performance)
+- [ ] **QA-9.7** Lighthouse CI on throttled 3G for the order path: interactive < 3 s (SRS §7 Performance) (PARTIAL: signed-in order-path LHCI baseline recorded for discovery/cart/checkout; TTI is 10.25–10.55 s under simulated 3G, above the 3 s target)
 - [ ] **OPS-9.1** Uptime monitor, alerts (5xx rate, p95 latency, queue depth, failed jobs, DB CPU/connections)
 - [ ] **OPS-9.2** Pen-test / security review sign-off; PCI SAQ-A checklist completed
 
@@ -434,7 +436,7 @@
 
 - [ ] **X-1** Weekly: dependency updates, `npm audit`, rotate any exposed keys
 - [ ] **X-2** Keep OpenAPI, ERD, and TRD in sync with code (update docs in the same PR as the change)
-- [ ] **X-3** Maintain bilingual message catalog; no hard-coded strings (web: en/ur key parity is enforced at 614 keys each; Urdu terminology is enforced by `urdu-glossary.spec.ts` — add a glossary row before inventing a term)
+- [ ] **X-3** Maintain bilingual message catalog; no hard-coded strings (web: en/ur key parity is enforced at 1,687 keys each; Urdu terminology is enforced by `urdu-glossary.spec.ts` — add a glossary row before inventing a term)
 - [ ] **X-4** Keep k6 smoke in CI on staging after each deploy
 - [ ] **X-5** Legal/compliance: SECP registration, SBP/PTA review, vendor agreement, data-protection policy (SRS §10.1) — owner: business side
 
@@ -468,6 +470,18 @@
 
 ---
 
+## Decision Log
+
+| Date | Decision | Reason | Follow-up |
+|---|---|---|---|
+| 2026-11-25 | Client strategy is **PWA only**; native apps are post-MVP. | One installable web client keeps the pilot timeline and QA surface manageable; offline shell and service-worker groundwork are already in place. | FE-0.7 done; real-device matrix still tracked in FE-9.6 / QA-5.2. |
+| 2026-11-25 | `DELIVERED` accepts **rider proof only**. | Avoids a second proof path in the pilot and keeps the rider flow to one large-action camera step. | BE-5.7 may keep OTP proof server-side, but the customer-facing proof UI stays out of P0. |
+| 2026-11-25 | Customer, rider and vendor UIs are **bilingual (en/ur)**; admin UI is **English-only**. | Those are the user-facing roles that need Urdu; admin operations work in English and need exact operational terms. | en/ur key parity is 1,687/1,687; glossary and native-speaker pass stay in FE-10.1c / X-3. |
+| 2026-11-25 | MVP uses the **same address for pickup and drop**. | Removes map/address branching from the first booking flow while keeping the API model unchanged for later. | Address book / map pin remain open in FE-1.4–1.5 for post-MVP flexibility. |
+| 2026-11-25 | Pilot cities are **Lahore, Karachi, Islamabad**. | These are the launch cities used for seed data, per-city flags, OPS runbooks and UAT planning. | OPS-10.1–10.4 and QA-10.1–10.3 should be scoped to these three cities. |
+
+---
+
 ## Weekly Status Log
 
 | Week | Phase | Done this week | Next | Blockers / risks | Decisions needed |
@@ -477,3 +491,4 @@
 | 21-22 | 7 | Reviews, complaints with redo, promos and referrals; full unit and e2e suites green | Phase 8 | Real payment credentials and live Cloudinary checks pending; redo rider compensation not automated | Redo compensation policy |
 | 24 | 0 + admin FE | Started apps/web and completed the **admin panel**: all 17 screens (login, dashboard, vendors, riders, orders, dispatch, complaints, payouts, cash collection, commission, promos, announcements, reports, audit log, admin users, cities, queues) on a shared Phase 0 FE foundation — App Router, Tailwind v4 tokens, shadcn-style primitives, en/ur with RTL, BFF proxy keeping tokens server-side, refresh-rotation-safe session, role-driven shell. packages/shared added with two drift guards against the API. Charts are hand-rolled SVG with a palette validated against the real surfaces. Added `GET /admin/cities` to the API (the panel could not show current city settings without it) with its own e2e and Swagger contract check. Fixed two pre-existing e2e tests. Suites: 57 shared, 285 API unit, 629 API e2e, all green. | Phase 9 FE: JS/route budgets, offline audit, axe pass, Playwright + Lighthouse CI, PWA baseline. Then the customer, vendor and rider UIs. | Urdu review resolved: engineering owns the drafts against docs/Dhoblio-URDU-GLOSSARY.md, enforced in CI; the only human sign-off left is a lawyer for the legal pages (X-5) and a native speaker for ~30 brand strings. No admin list endpoint documents its query parameters and most document responses as `{type: object}`, so FE response types are hand-written (X-2). |
 | 23 | 8 | Admin analytics with nightly rollup, vendor analytics, CSV/XLSX reports, announcements with rate-limited fan-out, audit-log search; full unit and e2e suites green | Phase 9 | Report files live in Postgres (move to object storage before large scale); no email when a report is ready; admin frontend not started | Where report files should live |
+| 25 Nov 2026 | 0 + FE P0 + QA | Locked the five product decisions in the Decision Log. Cleared frontend P0: PWA manifest/icon/offline worker, SSE reconnect with Last-Event-ID and backoff, phone masking in rider/vendor screens, hardcoded-strings and page-metadata i18n sweep (en/ur key parity 1,687/1,687), and Playwright + Lighthouse CI. Closed QA-0.1 with a `/health/ready` smoke in en/ur. Added a production route-JS budget gate and a signed-in order-path LHCI baseline backed by the mock API. Verification: web lint passes with 5 pre-existing react-hook-form compiler warnings, typecheck passes, 12/12 Playwright checks pass, login LHCI passes under simulated 3G with SEO off, route budget measures 301.9/297.4/302.4 KB gz for discovery/cart/checkout, and order-path TTI is 10.25–10.55 s. | Decide whether the 170 KB/route and <3 s TTI targets are hard release gates: if yes, refactor the client bundle (route-scoped messages, lighter data/form stack); if not, record a revised budget and keep the gates as warnings. Then resume Phase 9 hardening. | 170 KB/route and <3 s TTI currently fail under the Next 16 baseline (~147 KB of framework chunks alone). Native-speaker sign-off and legal review are unchanged. | Budget interpretation needs a product/tech decision. |

@@ -2,7 +2,7 @@
 
 import { Clock, MapPin, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { formatMoney } from '@dhoblio/shared';
+import { formatMoney } from '@dhoblio/shared/money';
 import { Link } from '@/i18n/navigation';
 import { Monogram } from '@/components/customer/ui/monogram';
 import { RatingPill } from '@/components/customer/ui/rating';

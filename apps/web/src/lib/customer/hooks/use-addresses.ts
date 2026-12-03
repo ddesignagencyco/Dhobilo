@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@/lib/customer/query-shim';
 import { apiClient } from '@/lib/api/client';
 import type { Address } from '../types';
 

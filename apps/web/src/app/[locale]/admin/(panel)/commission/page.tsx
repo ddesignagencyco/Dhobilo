@@ -3,7 +3,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader } from '@/components/admin/page-header';
 import { CommissionScreen } from './commission-screen';
 
-export const metadata: Metadata = { title: 'Commission' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pageMeta.adminCommission' });
+  return { title: t('title'), description: t('description') };
+}
 
 export default async function CommissionPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

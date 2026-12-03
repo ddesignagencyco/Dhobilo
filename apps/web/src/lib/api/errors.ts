@@ -7,7 +7,7 @@ import {
   validationDetails,
   validationSummary,
   type FieldError,
-} from '@dhoblio/shared';
+} from '@dhoblio/shared/error-codes';
 
 /**
  * A failed API call, carrying the server's stable `code` and `requestId`.

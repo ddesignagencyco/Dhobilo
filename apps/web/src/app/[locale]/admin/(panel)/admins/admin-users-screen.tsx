@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Plus, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { AdminRole } from '@dhoblio/shared';
+import { AdminRole } from '@dhoblio/shared/enums';
 import { ActionDialog } from '@/components/admin/action-dialog';
 import { ErrorState, TableSkeleton } from '@/components/admin/states';
 import { StatusBadge } from '@/components/admin/status-badge';

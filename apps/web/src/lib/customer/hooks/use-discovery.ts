@@ -1,6 +1,6 @@
 'use client';
 
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@/lib/customer/query-shim';
 import { apiClient } from '@/lib/api/client';
 import { discoveryQueryKeys } from '../queries';
 import type { VendorCard } from '../types';

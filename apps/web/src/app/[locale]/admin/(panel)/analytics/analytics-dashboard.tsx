@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Banknote, Bike, ClipboardList, MessageSquareWarning, Store, Truck, Users, Wallet } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { formatCount, formatMoney, formatMoneyCompact, fromPaisa, toPaisa } from '@dhoblio/shared';
+import { formatCount, formatMoney, formatMoneyCompact, fromPaisa, toPaisa } from '@dhoblio/shared/money';
 import { Link } from '@/i18n/navigation';
 import { CityFilter } from '@/components/admin/filter-bar';
 import { StatusBadge } from '@/components/admin/status-badge';

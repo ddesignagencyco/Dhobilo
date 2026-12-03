@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Camera, Check, Copy, KeyRound, Navigation, TriangleAlert } from 'lucide-react';
-import { formatMoney } from '@dhoblio/shared';
+import { formatMoney } from '@dhoblio/shared/money';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -22,6 +22,7 @@ import {
   useRiderJobComplete,
   useRiderJobFail,
 } from '@/lib/rider/hooks';
+import { maskPhone } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { JobMeta, JobTypeChip } from './job-card-parts';
 
@@ -97,7 +98,7 @@ function StopCard({ title, party, highlight }: { title: string; party: JobParty;
         <p className="text-lg font-semibold">{party.name}</p>
         <p className="text-muted-foreground mt-0.5 text-sm break-words">{party.address}</p>
         <p className="tabular text-muted-foreground mt-1 text-sm" dir="ltr">
-          {party.phone}
+          {maskPhone(party.phone)}
         </p>
       </div>
       <div className="grid grid-cols-2 gap-2">

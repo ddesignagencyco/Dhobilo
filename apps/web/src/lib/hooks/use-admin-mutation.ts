@@ -2,7 +2,7 @@
 
 import { type QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { adminErrorMessage, validationSummary } from '@dhoblio/shared';
+import { adminErrorMessage, validationSummary } from '@dhoblio/shared/error-codes';
 import { type BffOptions, BffError, bff } from '@/lib/api/bff';
 
 /**

@@ -17,7 +17,8 @@ import {
   UserCog,
   Wallet,
 } from 'lucide-react';
-import { type AdminRole, type NavArea, adminMayAccess } from '@dhoblio/shared';
+import { type AdminRole } from '@dhoblio/shared/enums';
+import { type NavArea, adminMayAccess } from '@dhoblio/shared/admin-areas';
 
 /**
  * The admin navigation, with the permission area each entry needs.

@@ -3,7 +3,7 @@
 import { Check, MapPin, Navigation, RotateCcw, Store, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { formatMoney } from '@dhoblio/shared';
+import { formatMoney } from '@dhoblio/shared/money';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -151,6 +151,15 @@ export function OrderDetailView({ orderId, placed }: { orderId: string; placed: 
             <p className="text-sm font-medium" aria-live="polite">
               {t(`statusHint.${statusKey}`)}
             </p>
+            {!ended ? (
+              <p className="text-muted-foreground text-xs" aria-live="polite">
+                {tracking.status === 'live'
+                  ? t('liveConnected')
+                  : tracking.status === 'connecting'
+                    ? t('liveConnecting')
+                    : t('liveReconnecting')}
+              </p>
+            ) : null}
           </section>
 
           <section className="bg-card space-y-3 rounded-2xl border p-4 shadow-xs">

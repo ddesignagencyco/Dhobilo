@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dhoblio">
+  <rect width="512" height="512" rx="112" fill="#0f766e"/>
+  <path d="M256 72c-68 0-124 56-124 124v28h248v-28c0-68-56-124-124-124Z" fill="#ccfbf1" opacity=".92"/>
+  <path d="M132 260h248l-24 156H156l-24-156Z" fill="#f8fafc"/>
+  <circle cx="256" cy="338" r="54" fill="#0f766e" opacity=".18"/>
+  <path d="M228 338c0-22 13-38 28-38s28 16 28 38-13 38-28 38-28-16-28-38Z" fill="none" stroke="#0f766e" stroke-width="14"/>
+  <text x="256" y="466" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#ffffff">Dhoblio</text>
+</svg>

@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { ClipboardList } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { OrderStatus, formatMoney } from '@dhoblio/shared';
+import { OrderStatus } from '@dhoblio/shared/enums';
+import { formatMoney } from '@dhoblio/shared/money';
 import { Link } from '@/i18n/navigation';
 import { EnumFilter, FilterBar, SearchFilter } from '@/components/admin/filter-bar';
 import { LoadMore } from '@/components/admin/load-more';
