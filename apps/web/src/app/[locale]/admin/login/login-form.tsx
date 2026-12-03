@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { AlertCircle, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { type LoginState, signIn } from '@/lib/auth/actions';
+import { showErrorToast } from '@/lib/ui/error-toast';
 
 function SubmitButton() {
   const t = useTranslations('login');
@@ -41,24 +42,21 @@ export function LoginForm({ locale, next, banner }: { locale: string; next?: str
         ? t('login.invalid')
         : state.error?.message;
 
+  const lastToastedError = useRef<LoginState['error']>(undefined);
+  useEffect(() => {
+    if (!state.error || !message || lastToastedError.current === state.error) return;
+    lastToastedError.current = state.error;
+    showErrorToast(message, {
+      description: state.error.requestId ? `${t('errors.traceHint')} ${state.error.requestId}` : undefined,
+    });
+  }, [state.error, message, t]);
+
   return (
     <div>
-      {banner && !message ? (
+      {banner ? (
         <Alert variant="warning" className="mb-4">
           <AlertCircle />
           <AlertDescription>{banner}</AlertDescription>
-        </Alert>
-      ) : null}
-
-      {message ? (
-        <Alert variant="destructive" className="mb-4">
-          <AlertCircle />
-          <AlertDescription>
-            <p>{message}</p>
-            {state.error?.requestId ? (
-              <p className="text-muted-foreground font-mono text-[11px]">{state.error.requestId}</p>
-            ) : null}
-          </AlertDescription>
         </Alert>
       ) : null}
 

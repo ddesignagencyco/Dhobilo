@@ -4,12 +4,13 @@ import { useActionState, useCallback, useEffect, useRef, useState } from 'react'
 import { useFormStatus } from 'react-dom';
 import { Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { type OtpRole, type OtpState, requestOtp, verifyOtp } from '@/lib/auth/otp-actions';
+import { showErrorToast } from '@/lib/ui/error-toast';
 import { LOGIN_PATH } from './auth-shell';
 
 const CODE_LENGTH = 6;
@@ -149,6 +150,8 @@ function OtpSignInForm({
     return () => clearTimeout(timer);
   }, [secondsLeft]);
 
+  const router = useRouter();
+  const tErrors = useTranslations('errors');
   const error = state.error;
   const wrongArea = error?.code === 'WRONG_ROLE' ? state.actualArea : undefined;
   const errorMessage = wrongArea
@@ -165,27 +168,27 @@ function OtpSignInForm({
             ? t('form.unreachable')
             : error?.message;
 
+  const lastToastedError = useRef<OtpState['error']>(undefined);
+  useEffect(() => {
+    if (!error || !errorMessage || lastToastedError.current === error) return;
+    lastToastedError.current = error;
+    showErrorToast(errorMessage, {
+      description: error.requestId ? `${tErrors('traceHint')} ${error.requestId}` : undefined,
+      action:
+        wrongArea && wrongArea !== 'admin'
+          ? {
+              label: t('form.wrongRoleLink', { area: t(`area.${wrongArea}`) }),
+              onClick: () => router.push(LOGIN_PATH[wrongArea]),
+            }
+          : undefined,
+    });
+  }, [error, errorMessage, wrongArea, t, tErrors, router]);
+
   return (
     <div className="space-y-6">
       {banner ? (
         <Alert variant="info">
           <AlertDescription>{banner}</AlertDescription>
-        </Alert>
-      ) : null}
-
-      {errorMessage ? (
-        <Alert variant="destructive" role="alert">
-          <AlertDescription>
-            <p>{errorMessage}</p>
-            {wrongArea && wrongArea !== 'admin' ? (
-              <p className="mt-1">
-                <Link href={LOGIN_PATH[wrongArea]} className="font-medium underline underline-offset-4">
-                  {t('form.wrongRoleLink', { area: t(`area.${wrongArea}`) })}
-                </Link>
-              </p>
-            ) : null}
-            {error?.requestId ? <p className="text-muted-foreground font-mono text-[11px]">{error.requestId}</p> : null}
-          </AlertDescription>
         </Alert>
       ) : null}
 
